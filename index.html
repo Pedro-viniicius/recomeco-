@@ -1,0 +1,2031 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>60 Dias de Vigilância e Reconstrução</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172027;
+      --muted: #5d6670;
+      --navy: #14223a;
+      --navy-soft: #223957;
+      --paper: #fbf7ee;
+      --paper-strong: #fffaf0;
+      --stone: #e4dccd;
+      --stone-dark: #c7bba7;
+      --gold: #af812f;
+      --gold-soft: #f0dfb5;
+      --sage: #54705e;
+      --sage-soft: #dfe8df;
+      --clay: #9d5d42;
+      --clay-soft: #efd5c8;
+      --danger: #7d3435;
+      --danger-soft: #f0d2cf;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(23, 32, 39, 0.12);
+      --small-shadow: 0 8px 22px rgba(23, 32, 39, 0.09);
+      --radius: 8px;
+      --line: rgba(23, 32, 39, 0.14);
+      --focus: 0 0 0 3px rgba(175, 129, 47, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(20, 34, 58, 0.08), rgba(20, 34, 58, 0) 360px),
+        repeating-linear-gradient(90deg, rgba(199, 187, 167, 0.13) 0, rgba(199, 187, 167, 0.13) 1px, transparent 1px, transparent 34px),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, black, transparent 80%);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .app-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      padding: 34px 0 26px;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(20, 34, 58, 0.98), rgba(34, 57, 87, 0.94) 56%, rgba(82, 74, 57, 0.94)),
+        linear-gradient(45deg, rgba(175, 129, 47, 0.18), transparent);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 12px;
+      background: repeating-linear-gradient(90deg, var(--gold) 0 34px, var(--clay) 34px 58px, var(--sage) 58px 90px);
+      opacity: 0.82;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 22px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      max-width: 100%;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 7px 10px;
+      border: 1px solid rgba(240, 223, 181, 0.45);
+      border-radius: 999px;
+      color: #f8e9bd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 4px rgba(240, 223, 181, 0.18);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      margin-bottom: 14px;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      font-weight: 860;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 780px;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1.02rem, 2.2vw, 1.24rem);
+    }
+
+    .identity-statement {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .identity-statement p {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--gold-soft);
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 700;
+    }
+
+    .hero-panel {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 240, 0.09);
+      box-shadow: var(--small-shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel strong {
+      color: var(--gold-soft);
+    }
+
+    .hero-panel p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(23, 32, 39, 0.12);
+      background: rgba(251, 247, 238, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-scroll a {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 750;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      padding: 24px 0 56px;
+    }
+
+    .band {
+      min-width: 0;
+      padding: 24px 0;
+      border-top: 1px solid rgba(23, 32, 39, 0.08);
+    }
+
+    .band:first-child {
+      border-top: none;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      max-width: 860px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .grid.two,
+    .grid.three,
+    .grid.four {
+      grid-template-columns: 1fr;
+    }
+
+    .surface {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.62);
+      box-shadow: var(--small-shadow);
+    }
+
+    .metric {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid rgba(23, 32, 39, 0.12);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      color: var(--navy);
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      line-height: 1.05;
+    }
+
+    .metric small {
+      color: var(--muted);
+    }
+
+    .progress-shell {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      position: relative;
+      height: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(23, 32, 39, 0.12);
+      border-radius: 999px;
+      background: #efe7d8;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--sage), var(--gold), var(--clay));
+      transition: width 260ms ease;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--navy);
+      font-weight: 760;
+    }
+
+    input[type="date"],
+    textarea,
+    select,
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid rgba(23, 32, 39, 0.2);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    input[type="date"],
+    select,
+    input[type="text"] {
+      min-height: 46px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 126px;
+      padding: 12px;
+      resize: vertical;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid rgba(23, 32, 39, 0.16);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      -webkit-text-fill-color: currentColor;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--small-shadow);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn > span {
+      color: inherit;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .btn.primary {
+      border-color: var(--navy);
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .btn.gold {
+      border-color: #8c641f;
+      color: #20170a;
+      background: var(--gold-soft);
+    }
+
+    .btn.danger {
+      border-color: rgba(125, 52, 53, 0.35);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .btn.ghost {
+      background: transparent;
+    }
+
+    .status-note {
+      min-height: 24px;
+      color: var(--sage);
+      font-weight: 750;
+    }
+
+    .wall-wrap {
+      display: grid;
+      gap: 16px;
+    }
+
+    .brick-counter {
+      display: inline-flex;
+      max-width: 100%;
+      width: fit-content;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: var(--gold-soft);
+      font-weight: 850;
+    }
+
+    .brick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid rgba(23, 32, 39, 0.14);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(20, 34, 58, 0.06), transparent),
+        #eee3d3;
+    }
+
+    .brick {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 34px;
+      min-width: 0;
+      border-radius: 4px;
+      border: 1px solid rgba(111, 73, 47, 0.28);
+      color: rgba(23, 32, 39, 0.72);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.04)),
+        var(--clay-soft);
+      font-size: 0.72rem;
+      font-weight: 850;
+      box-shadow: inset 0 -3px 0 rgba(111, 73, 47, 0.13);
+    }
+
+    .brick.filled {
+      color: #fff7e8;
+      border-color: rgba(74, 45, 31, 0.34);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.08)),
+        #9a5a40;
+    }
+
+    .brick.empty {
+      color: transparent;
+      background: rgba(255, 255, 255, 0.35);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid rgba(23, 32, 39, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--sage);
+    }
+
+    .check-item span {
+      color: var(--ink);
+      font-weight: 720;
+    }
+
+    .check-item.done {
+      border-color: rgba(84, 112, 94, 0.32);
+      background: var(--sage-soft);
+    }
+
+    .mission-summary {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      padding: 16px;
+      border-left: 5px solid var(--sage);
+      background: rgba(223, 232, 223, 0.72);
+      border-radius: var(--radius);
+    }
+
+    .mission-summary strong {
+      color: var(--navy);
+      font-size: 1.12rem;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-button {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 9px 12px;
+      border: 1px solid rgba(23, 32, 39, 0.16);
+      border-radius: 999px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.76);
+      font-weight: 820;
+    }
+
+    .tab-button.active {
+      color: var(--white);
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .state-detail {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgba(23, 32, 39, 0.14);
+      border-radius: var(--radius);
+      background: var(--paper-strong);
+    }
+
+    .state-detail h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+
+    .state-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .advice-block {
+      min-width: 0;
+      padding: 13px;
+      border-left: 4px solid var(--gold);
+      background: rgba(240, 223, 181, 0.26);
+      border-radius: var(--radius);
+    }
+
+    .advice-block strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .advice-block p,
+    .advice-block ul {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .advice-block ul {
+      padding-left: 18px;
+    }
+
+    .pair-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .truth-pair {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgba(23, 32, 39, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .truth-pair .lie,
+    .truth-pair .truth {
+      display: grid;
+      gap: 5px;
+    }
+
+    .truth-pair b {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .truth-pair .lie b {
+      color: var(--danger);
+    }
+
+    .truth-pair .truth b {
+      color: var(--sage);
+    }
+
+    .truth-pair p {
+      margin: 0;
+    }
+
+    .verse-card,
+    .action-card,
+    .declaration-card,
+    .history-item {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid rgba(23, 32, 39, 0.14);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .verse-card h3,
+    .action-card h3 {
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .verse-text {
+      margin-bottom: 10px;
+      color: #3e3428;
+      font-weight: 760;
+    }
+
+    .action-card {
+      border-left: 5px solid var(--danger);
+    }
+
+    .action-card dl {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .action-card dt {
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .action-card dd {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .declaration-card {
+      display: grid;
+      gap: 12px;
+      align-content: space-between;
+    }
+
+    .declaration-card.pinned {
+      border-color: rgba(175, 129, 47, 0.72);
+      background: #fff3d5;
+      box-shadow: 0 0 0 3px rgba(175, 129, 47, 0.12);
+    }
+
+    .declaration-card p {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.02rem;
+      font-weight: 790;
+    }
+
+    .altar-fields {
+      display: grid;
+      gap: 14px;
+    }
+
+    .audit-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .audit-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .audit-check {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(23, 32, 39, 0.1);
+    }
+
+    .audit-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .warning-strip {
+      padding: 15px;
+      border: 1px solid rgba(125, 52, 53, 0.28);
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      background: var(--danger-soft);
+    }
+
+    .warning-strip h3 {
+      margin: 0 0 8px;
+      color: var(--danger);
+    }
+
+    .warning-strip p {
+      margin: 0;
+      color: #4b2928;
+      font-weight: 700;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .history-item {
+      display: grid;
+      gap: 8px;
+    }
+
+    .history-item h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      max-width: 100%;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border: 1px solid rgba(23, 32, 39, 0.12);
+      border-radius: 999px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.76);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    dd,
+    li,
+    span,
+    strong,
+    small {
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        width: min(calc(100% - 20px), 1180px);
+      }
+
+      .hero {
+        padding: 24px 0 22px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 12vw, 2.75rem);
+        line-height: 1.05;
+      }
+
+      .hero-lead {
+        font-size: 1rem;
+      }
+
+      .identity-statement p {
+        padding-left: 10px;
+      }
+
+      .hero-panel,
+      .surface,
+      .state-detail {
+        padding: 14px;
+      }
+
+      main {
+        gap: 14px;
+        padding: 16px 0 42px;
+      }
+
+      .band {
+        padding: 18px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 14px;
+      }
+
+      .metric {
+        min-height: auto;
+        padding: 14px;
+      }
+
+      .button-row {
+        align-items: stretch;
+      }
+
+      .button-row .btn {
+        width: 100%;
+      }
+
+      .status-note {
+        width: 100%;
+      }
+
+      .brick-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px;
+      }
+
+      .brick {
+        min-height: 32px;
+        font-size: 0.68rem;
+      }
+
+      .check-item,
+      .audit-check {
+        grid-template-columns: 20px minmax(0, 1fr);
+      }
+
+      .truth-pair,
+      .verse-card,
+      .action-card,
+      .declaration-card,
+      .history-item {
+        padding: 13px;
+      }
+
+      .state-detail h3 {
+        font-size: 1.26rem;
+      }
+    }
+
+    .pill.green {
+      color: #254d36;
+      background: var(--sage-soft);
+    }
+
+    .pill.gold {
+      color: #583d0d;
+      background: var(--gold-soft);
+    }
+
+    .pill.red {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .empty-state {
+      padding: 16px;
+      border: 1px dashed rgba(23, 32, 39, 0.22);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    footer {
+      padding: 26px 0 42px;
+      color: rgba(255, 255, 255, 0.82);
+      background: var(--navy);
+    }
+
+    footer p {
+      margin: 0;
+      max-width: 900px;
+    }
+
+    @media (min-width: 680px) {
+      .hero {
+        padding: 52px 0 38px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .control-row {
+        grid-template-columns: minmax(220px, 320px) 1fr;
+      }
+
+      .brick-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+
+      .truth-pair {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .state-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.7fr);
+      }
+
+      main {
+        gap: 12px;
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .brick-grid {
+        grid-template-columns: repeat(15, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <div class="app-shell hero-grid">
+      <div>
+        <p class="eyebrow">Altar de memória e firmeza</p>
+        <h1>60 Dias de Vigilância e Reconstrução</h1>
+        <p class="hero-lead">Esta jornada existe para sustentar uma decisão saudável de limite, silêncio e não contato. Não é uma tentativa de apagar a história; é uma escolha de permanecer fiel à verdade, à clareza e à saúde diante de Deus.</p>
+        <div class="identity-statement">
+          <p>Eu não estou voltando para um ciclo de desaparecimento, confusão e reaparecimento. Estou reconstruindo minha identidade com vigilância, domínio próprio e verdade.</p>
+          <p>A clareza já foi recebida. A dor não tem autoridade para renegociar o que a verdade já revelou.</p>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Declaração central da jornada">
+        <p><strong>Missão:</strong> atravessar 60 dias sem reabrir portas que fragmentam o coração, sem procurar sinais e sem transformar saudade em direção.</p>
+        <p><strong>Marco espiritual:</strong> este painel funciona como memorial diante de Deus. Aqui a verdade é registrada para que a emoção não reescreva a história.</p>
+        <p><strong>Postura:</strong> firmeza sem dureza, luto sem recaída, memória sem idolatria, esperança sem autoengano.</p>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Navegação principal">
+    <div class="app-shell nav-scroll">
+      <a href="#progresso">Progresso</a>
+      <a href="#mural">Mural</a>
+      <a href="#missao">Missão</a>
+      <a href="#estados">Estados</a>
+      <a href="#verdades">Verdades</a>
+      <a href="#fundamento">Fundamento</a>
+      <a href="#acoes">Ações</a>
+      <a href="#declaracoes">Declarações</a>
+      <a href="#altar">Altar</a>
+      <a href="#auditoria">Auditoria</a>
+      <a href="#historico">Histórico</a>
+    </div>
+  </nav>
+
+  <main class="app-shell">
+    <section class="band" id="progresso">
+      <div class="section-heading">
+        <h2>Controle dos 60 Dias</h2>
+        <p>O calendário mostra onde você está na travessia. Os tijolos e a porcentagem avançam pelos dias que você marcou como concluídos com honestidade.</p>
+      </div>
+      <div class="grid four">
+        <div class="metric">
+          <span>Dia da jornada</span>
+          <strong id="currentDayMetric">Dia 0</strong>
+          <small id="calendarNote">Baseado na data inicial.</small>
+        </div>
+        <div class="metric">
+          <span>Dias concluídos</span>
+          <strong id="completedMetric">0</strong>
+          <small>Um tijolo por dia concluído.</small>
+        </div>
+        <div class="metric">
+          <span>Dias restantes</span>
+          <strong id="remainingMetric">60</strong>
+          <small>Contagem pelo calendário da jornada.</small>
+        </div>
+        <div class="metric">
+          <span>Progresso firmado</span>
+          <strong id="percentMetric">0%</strong>
+          <small>Firmeza registrada, não perfeição fingida.</small>
+        </div>
+      </div>
+      <div class="progress-shell" aria-label="Barra de progresso dos dias concluídos">
+        <div class="progress-row">
+          <span id="progressLabel">0 de 60 dias concluídos</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="control-row surface">
+        <label for="startDate">Data inicial da jornada
+          <input type="date" id="startDate">
+        </label>
+        <div>
+          <div class="button-row">
+            <button class="btn primary" id="completeTodayButton" type="button"><span>Marcar hoje como concluído</span></button>
+            <button class="btn ghost" id="undoTodayButton" type="button"><span>Desfazer conclusão de hoje</span></button>
+            <button class="btn danger" id="resetButton" type="button"><span>Reiniciar tudo</span></button>
+          </div>
+          <p class="status-note" id="todayStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="mural">
+      <div class="section-heading">
+        <h2>Mural de Tijolos da Identidade</h2>
+        <p>Cada tijolo representa um dia em que você escolheu fidelidade, vigilância e reconstrução. A parede cresce com decisões pequenas, repetidas e verdadeiras.</p>
+      </div>
+      <div class="wall-wrap">
+        <div class="brick-counter" id="brickCounter">0 tijolos firmados</div>
+        <div class="brick-grid" id="brickGrid" aria-label="Mural visual com sessenta espaços de reconstrução"></div>
+      </div>
+    </section>
+
+    <section class="band" id="missao">
+      <div class="section-heading">
+        <h2>Missão de Hoje</h2>
+        <p>O foco de hoje é simples: não alimentar o ciclo, cuidar do corpo, obedecer à verdade e chegar à noite com a consciência limpa.</p>
+      </div>
+      <div class="grid two">
+        <div class="checklist" id="missionChecklist"></div>
+        <aside class="mission-summary">
+          <strong id="missionScore">0 de 12 missões concluídas</strong>
+          <p id="missionMessage">A firmeza de hoje começa com uma decisão sóbria, não com uma emoção favorável.</p>
+          <p>Quando a lista estiver pesada, volte ao básico: não procurar, não negociar, respirar, orar, fazer a próxima tarefa certa.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" id="estados">
+      <div class="section-heading">
+        <h2>Guia de Primeiros Socorros Emocionais</h2>
+        <p>Escolha o estado mais forte do momento. A resposta deve ser rápida, concreta e fiel à verdade, antes que o impulso ganhe narrativa.</p>
+      </div>
+      <div class="tab-list" id="stateTabs" role="tablist" aria-label="Estados emocionais"></div>
+      <article class="state-detail" id="stateDetail" aria-live="polite"></article>
+    </section>
+
+    <section class="band" id="verdades">
+      <div class="section-heading">
+        <h2>Mentiras que Podem Vir e Verdades para Cravar</h2>
+        <p>A mente vulnerável tenta transformar dor em argumento. Esta seção existe para responder rápido, com sabedoria e firmeza.</p>
+      </div>
+      <div class="pair-list" id="truthPairs"></div>
+    </section>
+
+    <section class="band" id="fundamento">
+      <div class="section-heading">
+        <h2>Fundamento Bíblico para Permanecer Firme</h2>
+        <p>Estas passagens sustentam vigilância, domínio próprio, verdade, memória espiritual e renovação da mente. Os textos abaixo são trechos e paráfrases fiéis em português.</p>
+      </div>
+      <div class="grid three" id="verseGrid"></div>
+    </section>
+
+    <section class="band" id="acoes">
+      <div class="section-heading">
+        <h2>Ações Proibidas Nesta Estação</h2>
+        <p>Pequenos acordos com a confusão reativam grandes ciclos. A vigilância não é exagero; é proteção do coração.</p>
+      </div>
+      <div class="grid two" id="prohibitedGrid"></div>
+    </section>
+
+    <section class="band" id="declaracoes">
+      <div class="section-heading">
+        <h2>Declarações Diárias de Identidade</h2>
+        <p>Fixe uma verdade do dia. Ela será registrada no histórico para lembrar qual palavra sustentou sua firmeza.</p>
+      </div>
+      <div class="grid three" id="declarationGrid"></div>
+    </section>
+
+    <section class="band" id="altar">
+      <div class="section-heading">
+        <h2>Altar de Memória</h2>
+        <p>Na Bíblia, memoriais ajudavam o povo a não esquecer o que Deus fez e mostrou. Escrever é levantar um marco contra a amnésia emocional.</p>
+      </div>
+      <div class="surface altar-fields">
+        <label for="clarityText">O que ficou claro para mim
+          <textarea id="clarityText" placeholder="Registre com honestidade a clareza recebida, sem suavizar o que gerava confusão."></textarea>
+        </label>
+        <label for="rememberText">O que não posso esquecer
+          <textarea id="rememberText" placeholder="Escreva os padrões, limites e sinais que a saudade costuma tentar apagar."></textarea>
+        </label>
+        <label for="godShowedText">O que Deus me mostrou nesta estação
+          <textarea id="godShowedText" placeholder="Registre convicções, correções, consolos e direções percebidas diante de Deus."></textarea>
+        </label>
+        <div class="button-row">
+          <button class="btn gold" id="saveAltarButton" type="button"><span>Salvar altar de memória</span></button>
+          <span class="status-note" id="altarStatus" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="auditoria">
+      <div class="section-heading">
+        <h2>Auditoria do Fim do Dia</h2>
+        <p>O objetivo não é produzir uma imagem espiritual perfeita. O objetivo é dizer a verdade, identificar vulnerabilidades e proteger o próximo dia.</p>
+      </div>
+      <div class="warning-strip">
+        <h3>Lembrete de vigilância</h3>
+        <p>Desbloquear, visitar redes, reler conversas, buscar notícias, mandar uma mensagem ou fantasiar reconciliação são concessões pequenas que podem reabrir o ciclo inteiro.</p>
+      </div>
+      <form class="audit-form surface" id="auditForm">
+        <div class="audit-grid" id="auditChecks"></div>
+        <label for="vulnerableState">Em qual estado emocional estive mais vulnerável?
+          <select id="vulnerableState"></select>
+        </label>
+        <label for="reflectionText">Reflexão honesta do dia
+          <textarea id="reflectionText" placeholder="O que senti, o que quase fiz, o que escolhi obedecer e onde preciso de ajuda amanhã."></textarea>
+        </label>
+        <label for="godReminderText">O que Deus me lembrou hoje?
+          <textarea id="godReminderText" placeholder="Registre uma verdade, consolo, correção ou direção."></textarea>
+        </label>
+        <label for="tomorrowWatchText">O que eu preciso vigiar amanhã?
+          <textarea id="tomorrowWatchText" placeholder="Nomeie o risco com clareza: horário, gatilho, pensamento, rede social, solidão ou impulso."></textarea>
+        </label>
+        <div class="button-row">
+          <button class="btn primary" type="submit"><span>Salvar auditoria de hoje</span></button>
+          <span class="status-note" id="auditStatus" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="band" id="historico">
+      <div class="section-heading">
+        <h2>Linha do Tempo da Reconstrução</h2>
+        <p>O histórico mostra continuidade: dias concluídos, auditorias salvas, estados vulneráveis, verdade do dia e marcos da caminhada.</p>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="app-shell">
+      <p>Vigilância não é medo. É amor pela verdade, cuidado com o coração e reverência pelo que Deus já tornou claro. A firmeza de hoje se torna memória de liberdade amanhã.</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "reconstrucao60_v1";
+    const DAY_LIMIT = 60;
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    const missions = [
+      { id: "noSignals", text: "Não procurar sinais, pistas, indiretas ou confirmações emocionais." },
+      { id: "noProfiles", text: "Não visitar perfil, redes sociais, fotos, curtidas ou visualizações." },
+      { id: "noUnblock", text: "Não desbloquear, testar acesso ou abrir brecha por impulso." },
+      { id: "noOldMessages", text: "Não reler conversas antigas para procurar um sentimento que já passou." },
+      { id: "noThirdParty", text: "Não pedir notícias a terceiros nem usar alguém como ponte emocional." },
+      { id: "bodyCare", text: "Cuidar do corpo: água, alimento, banho, movimento ou descanso responsável." },
+      { id: "oneUsefulTask", text: "Cumprir uma tarefa concreta de trabalho, estudo ou organização." },
+      { id: "prayerReading", text: "Fazer oração, leitura bíblica ou meditação diante de Deus." },
+      { id: "truthToday", text: "Escrever ou fixar a verdade do dia." },
+      { id: "emotionalState", text: "Registrar o estado emocional predominante sem se condenar por senti-lo." },
+      { id: "reviewTruths", text: "Revisar as mentiras e verdades antes de agir por impulso." },
+      { id: "nightAudit", text: "Completar a auditoria noturna com honestidade." }
+    ];
+
+    const emotionalStates = [
+      {
+        id: "saudade",
+        name: "Saudade",
+        feeling: "Você pode sentir falta do tom de voz, das memórias boas, da sensação de possibilidade e da versão idealizada da relação.",
+        remember: "Saudade é memória afetiva, não direção espiritual. Ela pode visitar sem governar.",
+        avoid: "Não use saudade como autorização para desbloquear, olhar redes ou reabrir conversa.",
+        plan: ["Respire por dois minutos e nomeie a sensação sem obedecer a ela.", "Leia a verdade do dia em voz baixa.", "Faça uma tarefa física curta para devolver o corpo ao presente."],
+        verses: ["Provérbios 4:23", "Filipenses 4:8"],
+        prayer: "Senhor, eu Te entrego a saudade sem transformá-la em guia. Guarda meu coração e firma minha mente no que é verdadeiro."
+      },
+      {
+        id: "duvida",
+        name: "Dúvida",
+        feeling: "A mente pode perguntar se você exagerou, se entendeu errado ou se deveria dar mais uma chance.",
+        remember: "A dúvida tardia costuma aparecer quando a dor aperta. Ela não apaga o padrão que trouxe confusão.",
+        avoid: "Não reabra investigação emocional para tentar provar de novo o que já ficou claro.",
+        plan: ["Leia suas anotações do altar de memória.", "Escreva três fatos, não interpretações.", "Espere vinte e quatro horas antes de qualquer decisão relacional."],
+        verses: ["Mateus 5:37", "Tiago 1:19"],
+        prayer: "Deus, livra-me da confusão disfarçada de prudência. Dá-me sobriedade para honrar a clareza que já recebi."
+      },
+      {
+        id: "carencia",
+        name: "Carência",
+        feeling: "Você pode desejar contato, validação, colo emocional ou a sensação de ainda ser escolhido.",
+        remember: "Carência pede alívio rápido; maturidade busca cuidado verdadeiro. Ser visto por Deus vale mais do que ser puxado de volta por um ciclo instável.",
+        avoid: "Não troque limite por migalha de atenção.",
+        plan: ["Procure uma presença segura e saudável, sem falar com quem reabre o ciclo.", "Coma algo, beba água e saia do isolamento por alguns minutos.", "Ore com frases simples, sem tentar parecer forte."],
+        verses: ["Salmos 119:11", "Gálatas 5:22-23"],
+        prayer: "Pai, acolhe minha necessidade sem permitir que ela governe minhas escolhas. Ensina-me a receber cuidado sem voltar à confusão."
+      },
+      {
+        id: "culpa",
+        name: "Culpa",
+        feeling: "Você pode sentir que foi duro, frio, imaturo ou injusto por estabelecer limites.",
+        remember: "Limite não é crueldade quando protege o coração de um padrão que adoecia. Mansidão não exige autoabandono.",
+        avoid: "Não peça desculpas apenas para aliviar desconforto e reabrir uma porta que precisava permanecer fechada.",
+        plan: ["Separe culpa real de desconforto por sustentar limite.", "Se houver algo legítimo para tratar, anote e leve a Deus antes de agir.", "Releia por que a decisão foi tomada."],
+        verses: ["Efésios 4:25", "Provérbios 15:1"],
+        prayer: "Senhor, corrige-me onde houver pecado real, mas não permitas que falsa culpa me leve de volta ao que feria minha saúde."
+      },
+      {
+        id: "desbloquear",
+        name: "Vontade de desbloquear",
+        feeling: "O impulso pode parecer urgente, quase físico, como se desbloquear fosse aliviar a pressão interna.",
+        remember: "Desbloquear por impulso não é liberdade; é abrir uma janela para a antiga instabilidade voltar a respirar.",
+        avoid: "Não teste sua força perto da porta que você decidiu fechar.",
+        plan: ["Afaste o celular por quinze minutos.", "Bloqueie o horário com uma tarefa concreta.", "Leia a seção de ações proibidas antes de tocar nas configurações."],
+        verses: ["1 Coríntios 6:12", "1 Pedro 5:8"],
+        prayer: "Deus, fortalece meu domínio próprio agora. Que meu dedo não decida o que meu espírito já discerniu."
+      },
+      {
+        id: "idealizacao",
+        name: "Idealização",
+        feeling: "A mente pode selecionar apenas os momentos bons e suavizar o peso do desaparecimento, da ambiguidade e da instabilidade.",
+        remember: "Memória seletiva não é discernimento. Uma relação precisa ser avaliada pelo fruto inteiro, não por cenas isoladas.",
+        avoid: "Não romantize migalhas emocionais como se fossem aliança, cuidado ou constância.",
+        plan: ["Escreva a história completa em fatos curtos.", "Compare promessa, presença e fruto.", "Volte para uma atividade que construa sua identidade fora dessa narrativa."],
+        verses: ["Romanos 12:2", "Filipenses 4:8"],
+        prayer: "Senhor, purifica minha memória. Que eu não adore fragmentos bons enquanto ignoro o padrão que me confundia."
+      },
+      {
+        id: "solidao",
+        name: "Solidão",
+        feeling: "Pode surgir um vazio forte, especialmente nos horários em que havia expectativa de mensagem, resposta ou presença.",
+        remember: "Solidão é um lugar de cuidado, não uma ordem para voltar ao que desorganiza você.",
+        avoid: "Não use a ausência de companhia como motivo para buscar contato que cobra caro depois.",
+        plan: ["Mude de ambiente por alguns minutos.", "Envie mensagem a alguém seguro sem pedir notícias dela.", "Faça uma oração curta e uma tarefa doméstica simples."],
+        verses: ["Lamentações 3:21-23", "Provérbios 4:23"],
+        prayer: "Pai, encontra-me neste vazio. Ensina-me a atravessar a solidão sem entregar meu coração a um ciclo confuso."
+      },
+      {
+        id: "ansiedade",
+        name: "Ansiedade",
+        feeling: "O corpo pode acelerar, a mente pode criar cenários e você pode sentir necessidade de resolver tudo agora.",
+        remember: "Urgência emocional raramente é sabedoria. Nem todo pensamento exige ação.",
+        avoid: "Não tome decisões relacionais enquanto seu corpo está em alarme.",
+        plan: ["Faça respiração lenta por cinco ciclos.", "Escreva o medo em uma frase objetiva.", "Adie qualquer ação por uma hora e faça algo concreto com as mãos."],
+        verses: ["Tiago 1:19", "Filipenses 4:8"],
+        prayer: "Senhor, aquieta meu corpo e disciplina minha mente. Eu escolho responder com verdade, não com pânico."
+      },
+      {
+        id: "fraqueza",
+        name: "Fraqueza espiritual",
+        feeling: "Você pode sentir frieza, cansaço, resistência à oração ou vontade de abandonar a vigilância.",
+        remember: "Fraqueza não é derrota. É sinal para voltar ao básico e pedir graça, não para baixar a guarda.",
+        avoid: "Não confunda cansaço espiritual com permissão para negociar limites.",
+        plan: ["Ore uma frase honesta, mesmo sem emoção.", "Leia um trecho curto da Palavra.", "Reduza estímulos e durma se o corpo estiver esgotado."],
+        verses: ["1 Pedro 5:8", "Gálatas 5:22-23"],
+        prayer: "Espírito Santo, sustenta-me quando minha vontade enfraquece. Forma em mim domínio próprio, paz e fidelidade."
+      },
+      {
+        id: "olhar",
+        name: "Vontade de só olhar",
+        feeling: "O pensamento tenta parecer pequeno: apenas ver uma foto, conferir se há algo novo, matar a curiosidade.",
+        remember: "Só olhar alimenta vínculo, imaginação e comparação. Curiosidade pode ser uma porta de recaída.",
+        avoid: "Não transforme vigilância em espionagem emocional.",
+        plan: ["Diga em voz baixa: eu não preciso de mais sinais.", "Feche o aplicativo ou navegador.", "Abra a seção de mentiras e verdades por três minutos."],
+        verses: ["Provérbios 4:23", "Habacuque 2:2"],
+        prayer: "Deus, guarda meus olhos e meu coração. Eu renuncio à curiosidade que rouba paz e volto para a verdade escrita."
+      },
+      {
+        id: "tristeza",
+        name: "Tristeza",
+        feeling: "Você pode sentir luto, peso no peito, baixa energia e vontade de ficar parado no que perdeu.",
+        remember: "Tristeza pode ser honrada sem virar direção. Chorar não significa voltar.",
+        avoid: "Não use a dor como prova de que a decisão está errada.",
+        plan: ["Permita-se sentir por um tempo definido.", "Cuide do corpo com uma ação simples.", "Registre uma misericórdia do dia, ainda que pequena."],
+        verses: ["Lamentações 3:21-23", "Salmos 119:11"],
+        prayer: "Senhor, recebe meu luto. Que a tristeza me torne verdadeiro, não vulnerável à recaída."
+      },
+      {
+        id: "impulsividade",
+        name: "Impulsividade",
+        feeling: "Pode surgir uma energia de fazer algo agora: mandar mensagem, postar indireta, desbloquear ou provocar reação.",
+        remember: "Impulso pede palco; domínio próprio escolhe altar. Você não precisa obedecer a cada onda interna.",
+        avoid: "Não publique, envie ou altere bloqueios enquanto estiver ativado.",
+        plan: ["Conte regressivamente de noventa até zero.", "Escreva a ação que quer fazer e o custo provável.", "Escolha uma ação oposta: silêncio, banho, caminhada, oração ou trabalho."],
+        verses: ["Gálatas 5:22-23", "1 Coríntios 6:12"],
+        prayer: "Senhor, governa meus impulsos. Que minha próxima ação concorde com a identidade que estou reconstruindo."
+      }
+    ];
+
+    const lieTruthPairs = [
+      ["Talvez eu tenha exagerado.", "A clareza não nasceu de um momento isolado, mas de um padrão. Minimizar a dor agora seria trair o discernimento recebido."],
+      ["Talvez agora fosse diferente.", "Mudança verdadeira produz fruto consistente, não apenas reaparições emocionais. Esperança sem evidência vira autoengano."],
+      ["Só uma mensagem não faz mal.", "Uma mensagem pode reabrir expectativa, dependência e vigilância ansiosa. O custo não é o texto; é o ciclo que ele desperta."],
+      ["Se doeu tanto, talvez fosse amor para insistir.", "Dor intensa não prova direção. Amor saudável não exige confusão contínua nem perda de identidade."],
+      ["Talvez eu devesse manter amizade.", "Amizade exige paz, clareza e liberdade. Quando o vínculo ainda prende o coração, distância é sabedoria, não imaturidade."],
+      ["Eu nunca vou superar isso.", "A restauração acontece em camadas. Hoje a dor grita, mas perseverança diária reconstrói espaço interno e esperança."],
+      ["Bloquear foi imaturo.", "Bloquear pode ser uma cerca de proteção quando a porta aberta mantém vigilância, fantasia e instabilidade."],
+      ["Se eu ainda penso nela, então devo voltar.", "Pensamento recorrente revela vínculo e processo de luto, não necessariamente direção. A mente precisa ser renovada, não obedecida cegamente."],
+      ["Eu preciso de mais uma conversa para encerrar.", "Nem todo encerramento vem de explicação externa. Às vezes, o encerramento é sustentar a verdade sem receber validação final."],
+      ["A saudade prova que eu devo reabrir a porta.", "Saudade prova que houve apego. Direção se mede por fruto, paz, verdade e saúde, não por falta emocional."],
+      ["Se ela reaparecer, talvez seja sinal de Deus.", "Reaparecimento não é automaticamente direção. Deus não contradiz clareza, domínio próprio e proteção do coração."],
+      ["Eu consigo olhar sem me afetar.", "A pergunta não é se você aguenta olhar; é se olhar serve à sua cura. Curiosidade que rouba paz não é neutra."]
+    ];
+
+    const biblicalFoundations = [
+      { ref: "Provérbios 4:23", text: "Guarde o coração com toda vigilância, porque dele procedem as fontes da vida.", applies: "Limite não é punição. É proteção da fonte interna de decisões, afeto e identidade." },
+      { ref: "Tiago 1:19", text: "Seja pronto para ouvir, tardio para falar e tardio para se irar.", applies: "Impulsos pedem resposta rápida; sabedoria desacelera antes de falar, postar ou reabrir contato." },
+      { ref: "Provérbios 15:1", text: "A resposta branda desvia o furor, mas a palavra dura aumenta a tensão.", applies: "Mesmo firme, você não precisa agir com agressividade. Firmeza pode permanecer limpa." },
+      { ref: "1 Coríntios 6:12", text: "Nem tudo que é permitido convém; não serei dominado por coisa alguma.", applies: "Talvez você consiga desbloquear, olhar ou responder. A pergunta é se isso convém e se domina você." },
+      { ref: "Romanos 12:2", text: "Não se conforme a este século; renove a mente para discernir a vontade de Deus.", applies: "A mente precisa ser treinada para não chamar carência de direção nem confusão de amor." },
+      { ref: "Filipenses 4:8", text: "Pense no que é verdadeiro, justo, puro, amável, digno e excelente.", applies: "Fantasia não é verdade. A disciplina mental escolhe fatos, fruto e sabedoria." },
+      { ref: "Gálatas 5:22-23", text: "O fruto do Espírito inclui amor, paz, fidelidade, mansidão e domínio próprio.", applies: "Domínio próprio não é frieza. É fruto espiritual aplicado ao afeto, ao celular e aos limites." },
+      { ref: "Efésios 4:25", text: "Deixem a mentira e falem a verdade.", applies: "Você precisa dizer a verdade sobre o que doeu, o que confundiu e o que não pode ser romantizado." },
+      { ref: "Mateus 5:37", text: "Que o sim seja sim, e o não seja não.", applies: "Uma decisão clara precisa de linguagem clara. Ambiguidade prolonga vínculo e desgaste." },
+      { ref: "Habacuque 2:2", text: "Escreva a visão e torne-a clara.", applies: "Registrar a verdade ajuda você a não depender da memória quando a emoção tentar reescrever tudo." },
+      { ref: "Salmos 119:11", text: "Guardei a tua palavra no coração para não pecar contra ti.", applies: "A Palavra guardada dentro de você confronta recaídas antes que elas virem ação." },
+      { ref: "Lamentações 3:21-23", text: "Quero trazer à memória o que pode me dar esperança: as misericórdias do Senhor se renovam.", applies: "A memória espiritual não nega a dor; ela escolhe lembrar a misericórdia maior que a perda." },
+      { ref: "1 Pedro 5:8", text: "Estejam sóbrios e vigilantes.", applies: "Vigilância é lucidez. Você reconhece pontos fracos antes que eles sejam usados contra sua paz." }
+    ];
+
+    const prohibitedActions = [
+      { action: "Desbloquear por impulso", danger: "Cria sensação de porta aberta e reacende expectativa.", cycle: "Vigilância, espera de reação e perda de paz.", instead: "Afastar o celular, orar uma frase honesta e esperar vinte e quatro horas." },
+      { action: "Visitar redes sociais", danger: "Entrega imagens novas para a mente alimentar comparação e fantasia.", cycle: "Curiosidade, interpretação de sinais e ansiedade.", instead: "Fechar o aplicativo e registrar o estado emocional predominante." },
+      { action: "Reler conversas", danger: "Seleciona lembranças para tentar recuperar uma versão que não sustentou constância.", cycle: "Idealização, dúvida e vontade de contato.", instead: "Ler o altar de memória e escrever três fatos do padrão antigo." },
+      { action: "Fantasiar reconciliação", danger: "Produz prazer mental sem compromisso com realidade, fruto ou saúde.", cycle: "Esperança falsa, carência e frustração.", instead: "Voltar para uma tarefa concreta e declarar a verdade do dia." },
+      { action: "Buscar notícias por terceiros", danger: "Transforma pessoas em pontes para manter vínculo indireto.", cycle: "Monitoramento, comparação e falsa proximidade.", instead: "Conversar com alguém seguro sobre sua recuperação, sem pedir informações." },
+      { action: "Mandar só mais uma mensagem", danger: "Reabre negociação emocional e pode desfazer dias de silêncio saudável.", cycle: "Resposta, espera, ambiguidade e dependência.", instead: "Escrever a mensagem em uma nota privada e não enviar." },
+      { action: "Postar indiretas", danger: "Mantém a relação como audiência invisível das suas emoções.", cycle: "Provocação, esperança de reação e exposição.", instead: "Registrar a emoção no diário e preservar sua dignidade em silêncio." },
+      { action: "Romantizar migalhas emocionais", danger: "Chama pouca presença de profundidade e confunde intensidade com cuidado.", cycle: "Aceitação de instabilidade e perda de critérios.", instead: "Comparar palavras, presença e fruto com honestidade." },
+      { action: "Trocar clareza por carência", danger: "Permite que a necessidade de afeto governe a decisão que a verdade já orientou.", cycle: "Retorno, alívio curto e dor repetida.", instead: "Buscar cuidado saudável, alimento, descanso e oração simples." },
+      { action: "Usar a dor para justificar recaída", danger: "Transforma sofrimento em permissão para repetir o que causou sofrimento.", cycle: "Recaída, culpa e nova confusão.", instead: "Honrar a dor sem obedecê-la: sentir, escrever, respirar e permanecer firme." }
+    ];
+
+    const declarations = [
+      "Eu não preciso renegociar uma verdade que já foi esclarecida.",
+      "Saudade não é direção.",
+      "Dor não é permissão para recaída.",
+      "Guardar meu coração é um ato de obediência.",
+      "Eu não volto para ciclos que fragmentam minha identidade.",
+      "Minha firmeza de hoje é um tijolo na reconstrução de quem eu sou.",
+      "Eu não preciso de mais sinais; eu preciso de perseverança.",
+      "A clareza já foi dada. Agora eu sustento a verdade.",
+      "Meu silêncio pode ser santo quando protege a verdade.",
+      "Eu posso sentir falta sem reabrir a porta.",
+      "O que confundiu minha paz não deve governar meu futuro.",
+      "Domínio próprio é amor aplicado ao meu coração."
+    ];
+
+    const auditQuestions = [
+      { id: "stoodFirm", text: "Hoje permaneci firme?" },
+      { id: "lookedForSigns", text: "Hoje procurei sinais?" },
+      { id: "thoughtUnblock", text: "Hoje pensei em desbloquear?" },
+      { id: "fedFantasies", text: "Hoje alimentei fantasias?" },
+      { id: "honestFeelings", text: "Hoje fui honesto sobre o que senti?" },
+      { id: "bodyCare", text: "Hoje cuidei do meu corpo?" },
+      { id: "usefulTime", text: "Hoje fiz algo útil com meu tempo?" },
+      { id: "prayedWord", text: "Hoje orei ou meditei na Palavra?" },
+      { id: "rememberedTruth", text: "Hoje relembrei as verdades e não apenas a dor?" },
+      { id: "honoredDecision", text: "Hoje honrei a decisão que tomei?" }
+    ];
+
+    let state = loadState();
+
+    const elements = {
+      startDate: document.getElementById("startDate"),
+      currentDayMetric: document.getElementById("currentDayMetric"),
+      calendarNote: document.getElementById("calendarNote"),
+      completedMetric: document.getElementById("completedMetric"),
+      remainingMetric: document.getElementById("remainingMetric"),
+      percentMetric: document.getElementById("percentMetric"),
+      progressLabel: document.getElementById("progressLabel"),
+      progressPercent: document.getElementById("progressPercent"),
+      progressFill: document.getElementById("progressFill"),
+      completeTodayButton: document.getElementById("completeTodayButton"),
+      undoTodayButton: document.getElementById("undoTodayButton"),
+      resetButton: document.getElementById("resetButton"),
+      todayStatus: document.getElementById("todayStatus"),
+      brickCounter: document.getElementById("brickCounter"),
+      brickGrid: document.getElementById("brickGrid"),
+      missionChecklist: document.getElementById("missionChecklist"),
+      missionScore: document.getElementById("missionScore"),
+      missionMessage: document.getElementById("missionMessage"),
+      stateTabs: document.getElementById("stateTabs"),
+      stateDetail: document.getElementById("stateDetail"),
+      truthPairs: document.getElementById("truthPairs"),
+      verseGrid: document.getElementById("verseGrid"),
+      prohibitedGrid: document.getElementById("prohibitedGrid"),
+      declarationGrid: document.getElementById("declarationGrid"),
+      clarityText: document.getElementById("clarityText"),
+      rememberText: document.getElementById("rememberText"),
+      godShowedText: document.getElementById("godShowedText"),
+      saveAltarButton: document.getElementById("saveAltarButton"),
+      altarStatus: document.getElementById("altarStatus"),
+      auditForm: document.getElementById("auditForm"),
+      auditChecks: document.getElementById("auditChecks"),
+      vulnerableState: document.getElementById("vulnerableState"),
+      reflectionText: document.getElementById("reflectionText"),
+      godReminderText: document.getElementById("godReminderText"),
+      tomorrowWatchText: document.getElementById("tomorrowWatchText"),
+      auditStatus: document.getElementById("auditStatus"),
+      historyList: document.getElementById("historyList")
+    };
+
+    function todayKey() {
+      const now = new Date();
+      return toDateKey(now);
+    }
+
+    function toDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseDateKey(key) {
+      const [year, month, day] = key.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function formatDate(key) {
+      return parseDateKey(key).toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved || typeof saved !== "object") return fallback;
+        return {
+          ...fallback,
+          ...saved,
+          completedDates: Array.isArray(saved.completedDates) ? saved.completedDates : [],
+          daily: saved.daily && typeof saved.daily === "object" ? saved.daily : {},
+          altar: { ...fallback.altar, ...(saved.altar || {}) }
+        };
+      } catch {
+        return fallback;
+      }
+    }
+
+    function createDefaultState() {
+      return {
+        startDate: todayKey(),
+        completedDates: [],
+        selectedState: "saudade",
+        daily: {},
+        altar: {
+          clarity: "",
+          remember: "",
+          godShowed: ""
+        }
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getDaily(dateKey = todayKey()) {
+      if (!state.daily[dateKey]) {
+        state.daily[dateKey] = {
+          checklist: {},
+          selectedState: "",
+          truthOfDay: "",
+          audit: null
+        };
+      }
+      return state.daily[dateKey];
+    }
+
+    function getCurrentDay() {
+      const start = parseDateKey(state.startDate);
+      const today = parseDateKey(todayKey());
+      const diff = Math.floor((today - start) / MS_PER_DAY);
+      return Math.max(0, Math.min(DAY_LIMIT, diff));
+    }
+
+    function getDayForDate(dateKey) {
+      const start = parseDateKey(state.startDate);
+      const target = parseDateKey(dateKey);
+      return Math.floor((target - start) / MS_PER_DAY);
+    }
+
+    function isDateInJourney(dateKey) {
+      const day = getDayForDate(dateKey);
+      return day >= 0 && day <= DAY_LIMIT;
+    }
+
+    function getCompletedDates() {
+      // A parede tem sessenta tijolos; o Dia 0 pode existir no calendário sem permitir progresso acima de 100%.
+      return Array.from(new Set(state.completedDates))
+        .filter(isDateInJourney)
+        .sort()
+        .slice(0, DAY_LIMIT);
+    }
+
+    function syncCompletedDates() {
+      state.completedDates = getCompletedDates();
+    }
+
+    function isTodayCompleted() {
+      return getCompletedDates().includes(todayKey());
+    }
+
+    function renderProgress() {
+      syncCompletedDates();
+      const currentDay = getCurrentDay();
+      const completedCount = getCompletedDates().length;
+      const remaining = Math.max(0, DAY_LIMIT - currentDay);
+      const percent = Math.round((completedCount / DAY_LIMIT) * 100);
+      const todayDay = getDayForDate(todayKey());
+
+      elements.startDate.value = state.startDate;
+      elements.currentDayMetric.textContent = `Dia ${currentDay}`;
+      elements.completedMetric.textContent = String(completedCount);
+      elements.remainingMetric.textContent = String(remaining);
+      elements.percentMetric.textContent = `${percent}%`;
+      elements.progressLabel.textContent = `${completedCount} de ${DAY_LIMIT} dias concluídos`;
+      elements.progressPercent.textContent = `${percent}%`;
+      elements.progressFill.style.width = `${percent}%`;
+
+      if (todayDay < 0) {
+        elements.calendarNote.textContent = "A jornada ainda não começou pelo calendário.";
+      } else if (todayDay > DAY_LIMIT) {
+        elements.calendarNote.textContent = "A janela de sessenta dias já foi atravessada.";
+      } else {
+        elements.calendarNote.textContent = `Hoje corresponde ao dia ${currentDay} da jornada.`;
+      }
+
+      elements.todayStatus.textContent = isTodayCompleted()
+        ? "Hoje já foi marcado como concluído. Este tijolo está firmado."
+        : "Hoje ainda não foi marcado como concluído.";
+      elements.completeTodayButton.disabled = todayDay < 0 || todayDay > DAY_LIMIT || isTodayCompleted();
+      elements.completeTodayButton.disabled = elements.completeTodayButton.disabled || (completedCount >= DAY_LIMIT && !isTodayCompleted());
+      elements.undoTodayButton.disabled = !isTodayCompleted();
+
+      saveState();
+    }
+
+    function renderBrickWall() {
+      const completedCount = getCompletedDates().length;
+      elements.brickCounter.textContent = `${completedCount} ${completedCount === 1 ? "tijolo firmado" : "tijolos firmados"}`;
+      elements.brickGrid.innerHTML = "";
+      for (let index = 1; index <= DAY_LIMIT; index += 1) {
+        const brick = document.createElement("div");
+        brick.className = `brick ${index <= completedCount ? "filled" : "empty"}`;
+        brick.textContent = index <= completedCount ? String(index) : "";
+        brick.setAttribute("aria-label", index <= completedCount ? `Tijolo ${index} firmado` : `Espaço ${index} ainda vazio`);
+        elements.brickGrid.appendChild(brick);
+      }
+    }
+
+    function renderMissions() {
+      const daily = getDaily();
+      elements.missionChecklist.innerHTML = "";
+
+      missions.forEach((mission) => {
+        const item = document.createElement("label");
+        item.className = `check-item ${daily.checklist[mission.id] ? "done" : ""}`;
+        item.innerHTML = `
+          <input type="checkbox" ${daily.checklist[mission.id] ? "checked" : ""} data-mission="${mission.id}">
+          <span>${escapeHtml(mission.text)}</span>
+        `;
+        elements.missionChecklist.appendChild(item);
+      });
+
+      updateMissionScore();
+    }
+
+    function updateMissionScore() {
+      const daily = getDaily();
+      const completed = missions.filter((mission) => daily.checklist[mission.id]).length;
+      elements.missionScore.textContent = `${completed} de ${missions.length} missões concluídas`;
+      if (completed === missions.length) {
+        elements.missionMessage.textContent = "A missão de hoje foi concluída com inteireza. Sustente a vigilância até dormir.";
+      } else if (completed >= 8) {
+        elements.missionMessage.textContent = "Você já firmou boa parte do dia. Proteja as brechas pequenas.";
+      } else if (completed >= 4) {
+        elements.missionMessage.textContent = "Há progresso real. Continue pelo próximo passo simples.";
+      } else {
+        elements.missionMessage.textContent = "A firmeza de hoje começa com uma decisão sóbria, não com uma emoção favorável.";
+      }
+    }
+
+    function renderStateTabs() {
+      const daily = getDaily();
+      const selectedId = daily.selectedState || state.selectedState || emotionalStates[0].id;
+      elements.stateTabs.innerHTML = "";
+
+      emotionalStates.forEach((item) => {
+        const button = document.createElement("button");
+        button.className = `tab-button ${item.id === selectedId ? "active" : ""}`;
+        button.type = "button";
+        button.textContent = item.name;
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-selected", item.id === selectedId ? "true" : "false");
+        button.dataset.stateId = item.id;
+        elements.stateTabs.appendChild(button);
+      });
+
+      renderStateDetail(selectedId);
+    }
+
+    function renderStateDetail(id) {
+      const item = emotionalStates.find((stateItem) => stateItem.id === id) || emotionalStates[0];
+      const planItems = item.plan.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+      const verses = item.verses.map((verse) => `<span class="pill gold">${escapeHtml(verse)}</span>`).join("");
+      elements.stateDetail.innerHTML = `
+        <h3>${escapeHtml(item.name)}</h3>
+        <div class="state-grid">
+          <div class="advice-block"><strong>O que você pode estar sentindo</strong><p>${escapeHtml(item.feeling)}</p></div>
+          <div class="advice-block"><strong>O que precisa lembrar</strong><p>${escapeHtml(item.remember)}</p></div>
+          <div class="advice-block"><strong>O que não deve fazer</strong><p>${escapeHtml(item.avoid)}</p></div>
+          <div class="advice-block"><strong>Plano de aterramento</strong><ul>${planItems}</ul></div>
+        </div>
+        <div class="advice-block"><strong>Passagens para meditar</strong><div class="history-meta">${verses}</div></div>
+        <div class="advice-block"><strong>Oração ou declaração</strong><p>${escapeHtml(item.prayer)}</p></div>
+      `;
+    }
+
+    function renderTruthPairs() {
+      elements.truthPairs.innerHTML = lieTruthPairs.map(([lie, truth]) => `
+        <article class="truth-pair">
+          <div class="lie">
+            <b>Mentira</b>
+            <p>${escapeHtml(lie)}</p>
+          </div>
+          <div class="truth">
+            <b>Verdade</b>
+            <p>${escapeHtml(truth)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderBiblicalFoundations() {
+      elements.verseGrid.innerHTML = biblicalFoundations.map((verse) => `
+        <article class="verse-card">
+          <h3>${escapeHtml(verse.ref)}</h3>
+          <p class="verse-text">${escapeHtml(verse.text)}</p>
+          <p>${escapeHtml(verse.applies)}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderProhibitedActions() {
+      elements.prohibitedGrid.innerHTML = prohibitedActions.map((item) => `
+        <article class="action-card">
+          <h3>${escapeHtml(item.action)}</h3>
+          <dl>
+            <dt>Por que é perigoso</dt>
+            <dd>${escapeHtml(item.danger)}</dd>
+            <dt>Ciclo que reativa</dt>
+            <dd>${escapeHtml(item.cycle)}</dd>
+            <dt>O que fazer em vez disso</dt>
+            <dd>${escapeHtml(item.instead)}</dd>
+          </dl>
+        </article>
+      `).join("");
+    }
+
+    function renderDeclarations() {
+      const daily = getDaily();
+      elements.declarationGrid.innerHTML = declarations.map((text, index) => {
+        const isPinned = daily.truthOfDay === text;
+        return `
+          <article class="declaration-card ${isPinned ? "pinned" : ""}">
+            <p>${escapeHtml(text)}</p>
+            <button class="btn ${isPinned ? "gold" : "ghost"}" type="button" data-declaration="${index}">
+              <span>${isPinned ? "Verdade do dia fixada" : "Fixar como verdade do dia"}</span>
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAltar() {
+      elements.clarityText.value = state.altar.clarity || "";
+      elements.rememberText.value = state.altar.remember || "";
+      elements.godShowedText.value = state.altar.godShowed || "";
+    }
+
+    function renderAudit() {
+      const daily = getDaily();
+      const audit = daily.audit || {};
+      const checks = audit.checks || {};
+
+      elements.auditChecks.innerHTML = auditQuestions.map((question) => `
+        <label class="audit-check">
+          <input type="checkbox" data-audit-check="${question.id}" ${checks[question.id] ? "checked" : ""}>
+          <span>${escapeHtml(question.text)}</span>
+        </label>
+      `).join("");
+
+      elements.vulnerableState.innerHTML = `<option value="">Selecione um estado</option>` + emotionalStates
+        .map((item) => `<option value="${item.id}" ${audit.vulnerableState === item.id ? "selected" : ""}>${escapeHtml(item.name)}</option>`)
+        .join("");
+      elements.reflectionText.value = audit.reflection || "";
+      elements.godReminderText.value = audit.godReminder || "";
+      elements.tomorrowWatchText.value = audit.tomorrowWatch || "";
+    }
+
+    function getMilestone(day) {
+      const milestones = {
+        7: "Primeira semana firmada",
+        14: "Duas semanas de vigilância",
+        21: "Três semanas de reconstrução",
+        30: "Metade da jornada",
+        45: "Firmeza amadurecida",
+        60: "Ciclo de sessenta dias atravessado"
+      };
+      return milestones[day] || "";
+    }
+
+    function renderHistory() {
+      const dateSet = new Set([...Object.keys(state.daily), ...state.completedDates]);
+      const dates = Array.from(dateSet)
+        .filter(isDateInJourney)
+        .sort()
+        .reverse();
+
+      if (!dates.length) {
+        elements.historyList.innerHTML = `<div class="empty-state">Nenhum registro ainda. O histórico começa quando você salva uma auditoria, fixa uma verdade, escolhe um estado ou conclui um dia.</div>`;
+        return;
+      }
+
+      elements.historyList.innerHTML = dates.map((dateKey) => {
+        const daily = state.daily[dateKey] || {};
+        const day = getDayForDate(dateKey);
+        const completed = state.completedDates.includes(dateKey);
+        const checkedCount = missions.filter((mission) => daily.checklist && daily.checklist[mission.id]).length;
+        const stateName = getStateName((daily.audit && daily.audit.vulnerableState) || daily.selectedState);
+        const truth = daily.truthOfDay || "";
+        const audit = daily.audit || null;
+        const milestone = getMilestone(day);
+
+        const tags = [
+          completed ? `<span class="pill green">Dia concluído</span>` : `<span class="pill">Em andamento</span>`,
+          `<span class="pill gold">${checkedCount} missões</span>`,
+          stateName ? `<span class="pill">${escapeHtml(stateName)}</span>` : "",
+          milestone ? `<span class="pill green">${escapeHtml(milestone)}</span>` : ""
+        ].join("");
+
+        const auditText = audit && audit.reflection ? `<p>${escapeHtml(shorten(audit.reflection, 190))}</p>` : "";
+        const truthText = truth ? `<p><strong>Verdade do dia:</strong> ${escapeHtml(truth)}</p>` : "";
+        const reminderText = audit && audit.godReminder ? `<p><strong>Deus me lembrou:</strong> ${escapeHtml(shorten(audit.godReminder, 150))}</p>` : "";
+
+        return `
+          <article class="history-item">
+            <h3>Dia ${day} · ${formatDate(dateKey)}</h3>
+            <div class="history-meta">${tags}</div>
+            ${truthText}
+            ${auditText}
+            ${reminderText}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function shorten(value, limit) {
+      const text = String(value || "").trim();
+      if (text.length <= limit) return text;
+      return `${text.slice(0, limit - 1).trim()}…`;
+    }
+
+    function getStateName(id) {
+      const item = emotionalStates.find((stateItem) => stateItem.id === id);
+      return item ? item.name : "";
+    }
+
+    function renderAll() {
+      getDaily();
+      renderProgress();
+      renderBrickWall();
+      renderMissions();
+      renderStateTabs();
+      renderTruthPairs();
+      renderBiblicalFoundations();
+      renderProhibitedActions();
+      renderDeclarations();
+      renderAltar();
+      renderAudit();
+      renderHistory();
+    }
+
+    elements.startDate.addEventListener("change", () => {
+      state.startDate = elements.startDate.value || todayKey();
+      syncCompletedDates();
+      saveState();
+      renderAll();
+    });
+
+    elements.completeTodayButton.addEventListener("click", () => {
+      const key = todayKey();
+      if (!state.completedDates.includes(key) && isDateInJourney(key)) {
+        state.completedDates.push(key);
+      }
+      saveState();
+      renderAll();
+    });
+
+    elements.undoTodayButton.addEventListener("click", () => {
+      const key = todayKey();
+      state.completedDates = state.completedDates.filter((dateKey) => dateKey !== key);
+      saveState();
+      renderAll();
+    });
+
+    elements.resetButton.addEventListener("click", () => {
+      const confirmed = window.confirm("Tem certeza de que deseja reiniciar todos os registros desta jornada? Esta ação apagará progresso, auditorias, altar e histórico salvos neste navegador.");
+      if (!confirmed) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    elements.missionChecklist.addEventListener("change", (event) => {
+      const input = event.target.closest("input[data-mission]");
+      if (!input) return;
+      const daily = getDaily();
+      daily.checklist[input.dataset.mission] = input.checked;
+      saveState();
+      renderMissions();
+      renderHistory();
+    });
+
+    elements.stateTabs.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-state-id]");
+      if (!button) return;
+      const selectedId = button.dataset.stateId;
+      state.selectedState = selectedId;
+      const daily = getDaily();
+      daily.selectedState = selectedId;
+      if (selectedId === "saudade") {
+        daily.checklist.emotionalState = true;
+      } else {
+        daily.checklist.emotionalState = true;
+      }
+      saveState();
+      renderStateTabs();
+      renderMissions();
+      renderHistory();
+    });
+
+    elements.declarationGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-declaration]");
+      if (!button) return;
+      const daily = getDaily();
+      daily.truthOfDay = declarations[Number(button.dataset.declaration)];
+      daily.checklist.truthToday = true;
+      saveState();
+      renderDeclarations();
+      renderMissions();
+      renderHistory();
+    });
+
+    elements.saveAltarButton.addEventListener("click", () => {
+      state.altar.clarity = elements.clarityText.value.trim();
+      state.altar.remember = elements.rememberText.value.trim();
+      state.altar.godShowed = elements.godShowedText.value.trim();
+      saveState();
+      elements.altarStatus.textContent = "Altar de memória salvo.";
+      setTimeout(() => {
+        elements.altarStatus.textContent = "";
+      }, 2400);
+    });
+
+    elements.auditForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const daily = getDaily();
+      const checks = {};
+      elements.auditChecks.querySelectorAll("input[data-audit-check]").forEach((input) => {
+        checks[input.dataset.auditCheck] = input.checked;
+      });
+
+      daily.audit = {
+        savedAt: new Date().toISOString(),
+        checks,
+        vulnerableState: elements.vulnerableState.value,
+        reflection: elements.reflectionText.value.trim(),
+        godReminder: elements.godReminderText.value.trim(),
+        tomorrowWatch: elements.tomorrowWatchText.value.trim()
+      };
+      daily.checklist.nightAudit = true;
+      if (elements.vulnerableState.value) {
+        daily.checklist.emotionalState = true;
+      }
+      saveState();
+      renderMissions();
+      renderHistory();
+      elements.auditStatus.textContent = "Auditoria salva com honestidade.";
+      setTimeout(() => {
+        elements.auditStatus.textContent = "";
+      }, 2600);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
